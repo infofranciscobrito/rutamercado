@@ -41,6 +41,8 @@ function MesasAliadasAdmin() {
   const exportFn = useServerFn(exportContactosMesasAliadas);
   const deleteFn = useServerFn(deleteTestMesasAliadas);
   const [mostrarPruebas, setMostrarPruebas] = useState(false);
+  const [preparandoExcel, setPreparandoExcel] = useState(false);
+  const [excelListo, setExcelListo] = useState<{ blob: Blob; filename: string } | null>(null);
   const q = useQuery({ queryKey: ["admin", "mesas-aliadas"], queryFn: () => listFn() });
 
   const [fechaAsc, setFechaAsc] = useState(false);
@@ -64,10 +66,44 @@ function MesasAliadasAdmin() {
     if (data.length === 0) return toast("Todavía ninguna mesa ha dejado su contacto.");
     downloadCSV(`contactos-mesas-aliadas-${new Date().toISOString().slice(0, 10)}.csv`, data);
   };
+  const descargarExcel = async () => {
+    if (preparandoExcel) return;
+    try {
+      const { collectExportRows, buildInteresWorkbook, deliverExcel } = await import("@/lib/mesas-aliadas-interes-excel");
+      if (excelListo) {
+        await deliverExcel(excelListo.blob, excelListo.filename);
+        return;
+      }
+      setPreparandoExcel(true);
+      const respuestas = await collectExportRows(async (from, to) => {
+        let query = supabase.from("mesas_aliadas_interes").select("*", { count: "exact" })
+          .order("created_at", { ascending: false }).order("id", { ascending: false }).range(from, to);
+        if (!mostrarPruebas) query = query.eq("is_test", false);
+        const { data, error, count } = await query;
+        if (error) throw error;
+        if (count === null) throw new Error("No se pudo verificar el total de respuestas.");
+        return { rows: data ?? [], total: count };
+      }, mostrarPruebas);
+      if (respuestas.length === 0) { toast("No hay respuestas para descargar con este filtro."); return; }
+      const blob = await buildInteresWorkbook(respuestas);
+      const filename = `mesas-aliadas-respuestas-${mostrarPruebas ? "con-pruebas-" : "reales-"}${new Date().toISOString().slice(0, 10)}.xlsx`;
+      if (matchMedia("(pointer: coarse)").matches) {
+        setExcelListo({ blob, filename });
+        toast("El Excel está listo para guardar.");
+      } else {
+        await deliverExcel(blob, filename);
+      }
+    } catch {
+      toast.error("No se pudo descargar el Excel completo. Intenta nuevamente.");
+    } finally {
+      setPreparandoExcel(false);
+    }
+  };
   const borrar = async () => {
     if (!window.confirm("¿Borrar todas las respuestas de prueba?")) return;
     const { deleted } = await deleteFn();
     toast(`Se borraron ${deleted} respuestas de prueba.`);
+    setExcelListo(null);
     await Promise.all([q.refetch(), contactosQuery.refetch()]);
   };
   const copiar = async () => {
@@ -85,11 +121,12 @@ function MesasAliadasAdmin() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm">
-            <Switch checked={mostrarPruebas} onCheckedChange={setMostrarPruebas} aria-label="Mostrar pruebas" />
+            <Switch checked={mostrarPruebas} disabled={preparandoExcel} onCheckedChange={(checked) => { setMostrarPruebas(checked); setExcelListo(null); }} aria-label="Mostrar pruebas" />
             Mostrar pruebas
           </label>
           <Button variant="outline" onClick={descargar}><Download className="mr-2 h-4 w-4" />Descargar contactos (CSV)</Button>
-          <Button variant="outline" onClick={borrar}><Trash2 className="mr-2 h-4 w-4" />Borrar pruebas</Button>
+          <Button variant="outline" className="h-auto min-h-9 whitespace-normal" disabled={preparandoExcel} aria-busy={preparandoExcel} onClick={descargarExcel}><Download className="mr-2 h-4 w-4 shrink-0" />{preparandoExcel ? "Preparando Excel…" : excelListo ? "Guardar Excel" : "Descargar todas las respuestas (Excel)"}</Button>
+          <Button variant="outline" disabled={preparandoExcel} onClick={borrar}><Trash2 className="mr-2 h-4 w-4" />Borrar pruebas</Button>
         </div>
       </header>
 

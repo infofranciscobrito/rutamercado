@@ -1,4 +1,5 @@
 # Architecture rules
+- Full Mesas Aliadas exports read authenticated, count-verified batches and generate XLSX in a lazy browser module; keep field mapping separate so completeness and test filtering are testable without changing survey data.
 - The Mesas Aliadas admin page reads contact fields through the existing administrator-only SELECT policy and joins by response ID, including test rows; no public or server read changes are needed. Funnel contact counts require interested respondents with nonempty contact fields.
 
 - Homepage category previews use the browser-safe `selectCategoryPreview` helper; keep selection independent of card rendering so chronological limits are testable without altering market cards or category pages.
