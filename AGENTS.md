@@ -1,5 +1,5 @@
 # Architecture rules
-- Nuestra Data is a public static media kit at `/nuestradata`; keep every figure in `src/data/nuestradata.ts` and shared formatting in browser-safe helpers so later visualizations do not duplicate metrics or add database reads.
+- Nuestra Data is a public static media kit at `/nuestradata`; keep every social/audience figure in `src/data/nuestradata.ts` and shared formatting in browser-safe helpers so later visualizations do not duplicate metrics or add database reads.
 - Full Mesas Aliadas exports read authenticated, count-verified batches and generate XLSX in a lazy browser module; keep field mapping separate so completeness and test filtering are testable without changing survey data.
 - The Mesas Aliadas admin page reads contact fields through the existing administrator-only SELECT policy and joins by response ID, including test rows; no public or server read changes are needed. Funnel contact counts require interested respondents with nonempty contact fields.
 
@@ -8,3 +8,4 @@
 - Survey aliases redirect to the single survey route preserving the original query string so printed QR attribution and test mode survive.
 - Public business registration applies server-owned defaults from `businessRegistrationDefaults`; keep these separate from admin editing to prevent unrelated program enrollment, and accept test status only from the exact test=1 link parameter.
 - Business profile reads and exports omit legacy program-enrollment fields; public and admin writes apply browser-safe program defaults server-side regardless of submitted choices, without changing existing test status.- Nuestra Data chart sections keep their series math in browser-safe helpers beside the components (e.g. `redes-calculos.ts`), derive every displayed figure from the data file, and render Recharts only after hydration inside fixed-height wrappers, so totals stay testable and the page does not shift.
+- The Nuestra Data email section computes every figure in `src/lib/brevo.ts` from the Brevo CSV export at `public/data/brevo-campanas.csv`, fetched in the browser; replacing the CSV must update the whole section, so never hardcode email numbers or add a Brevo API or database read. List/type overrides per campaign live in `src/data/brevoConfig.ts`.

@@ -5,17 +5,11 @@ const TARJETAS = [
     destacada: "rutamercadopr.com",
     texto: "Visitas, páginas más vistas y de dónde llegan nuestros visitantes.",
   },
-  {
-    id: "correo",
-    antes: "Nuestro",
-    destacada: "newsletter",
-    texto: "Suscriptores, aperturas y clics de nuestras campañas semanales de correo.",
-  },
 ] as const;
 
 export function ProximamenteNuestraData() {
   return (
-    <section aria-label="Próximas métricas" className="mx-auto grid w-full max-w-[1200px] gap-6 px-6 py-12 md:grid-cols-2 md:px-12 md:py-16">
+    <section aria-label="Próximas métricas" className="mx-auto grid w-full max-w-[1200px] gap-6 px-6 py-12 md:px-12 md:py-16">
       {TARJETAS.map((tarjeta) => (
         <article key={tarjeta.id} id={tarjeta.id} className="nd-section rounded-3xl bg-rm-cream p-7 text-rm-navy md:p-9">
           <span className="nd-pill nd-pill-green">Próximamente</span>

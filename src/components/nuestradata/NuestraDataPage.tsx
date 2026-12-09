@@ -3,6 +3,7 @@ import { Header } from "@/components/rutamercado/Header";
 import { HeroNuestraData } from "./HeroNuestraData";
 import { NuestraDataNav } from "./NuestraDataNav";
 import { SeccionAudiencia } from "./SeccionAudiencia";
+import { SeccionCorreo } from "./SeccionCorreo";
 import { SeccionRedes } from "./SeccionRedes";
 import { ProximamenteNuestraData } from "./ProximamenteNuestraData";
 import { SeccionesNuestraData } from "./SeccionesNuestraData";
@@ -19,6 +20,7 @@ export function NuestraDataPage() {
         <SeccionAudiencia />
         <SeccionesNuestraData />
         <ProximamenteNuestraData />
+        <SeccionCorreo />
       </main>
       <Footer />
     </div>
