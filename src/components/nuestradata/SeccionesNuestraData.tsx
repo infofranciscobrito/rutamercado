@@ -1,5 +1,4 @@
 const SECCIONES = [
-  { id: "audiencia", antes: "Nuestra", destacada: "audiencia" },
   { id: "anunciate", antes: "Por qué", destacada: "anunciarte" },
 ] as const;
 
