@@ -1,0 +1,55 @@
+.nd-page {
+  background: var(--color-rm-navy);
+  color: var(--color-rm-cream);
+}
+
+.nd-hero {
+  background-color: var(--color-rm-navy);
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--color-rm-cream) 7%, transparent) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, var(--color-rm-deep) 0%, var(--color-rm-navy) 100%);
+  background-size: 36px 36px, 100% 100%;
+}
+
+.nd-card {
+  background: color-mix(in srgb, var(--color-rm-cream) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-rm-muted) 12%, transparent);
+  border-radius: 24px;
+}
+
+.nd-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nd-pill-gold {
+  background: var(--color-rm-gold);
+  color: var(--color-rm-navy);
+}
+
+.nd-pill-green {
+  background: var(--color-rm-green);
+  color: var(--color-rm-on-accent);
+}
+
+.nd-glow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-rm-green) 32%, transparent) 0%,
+    transparent 68%
+  );
+}
+
+.nd-section {
+  scroll-margin-top: 140px;
+}

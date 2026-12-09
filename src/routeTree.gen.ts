@@ -25,6 +25,7 @@ import { Route as MercadosAgricolasRouteImport } from './routes/mercados-agricol
 import { Route as MercadosMixtosRouteImport } from './routes/mercados-mixtos'
 import { Route as NegociosRouteImport } from './routes/negocios'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as NuestradataRouteImport } from './routes/nuestradata'
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as ProductoresRouteImport } from './routes/productores'
 import { Route as RegistraTuNegocioRouteImport } from './routes/registra-tu-negocio'
@@ -124,6 +125,11 @@ const NegociosRoute = NegociosRouteImport.update({
 const NewsletterRoute = NewsletterRouteImport.update({
   id: '/newsletter',
   path: '/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NuestradataRoute = NuestradataRouteImport.update({
+  id: '/nuestradata',
+  path: '/nuestradata',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/mercados-mixtos': typeof MercadosMixtosRoute
   '/negocios': typeof NegociosRoute
   '/newsletter': typeof NewsletterRoute
+  '/nuestradata': typeof NuestradataRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/productores': typeof ProductoresRoute
   '/registra-tu-negocio': typeof RegistraTuNegocioRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/mercados-mixtos': typeof MercadosMixtosRoute
   '/negocios': typeof NegociosRoute
   '/newsletter': typeof NewsletterRoute
+  '/nuestradata': typeof NuestradataRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/productores': typeof ProductoresRoute
   '/registra-tu-negocio': typeof RegistraTuNegocioRoute
@@ -326,6 +334,7 @@ export interface FileRoutesById {
   '/mercados-mixtos': typeof MercadosMixtosRoute
   '/negocios': typeof NegociosRoute
   '/newsletter': typeof NewsletterRoute
+  '/nuestradata': typeof NuestradataRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/productores': typeof ProductoresRoute
   '/registra-tu-negocio': typeof RegistraTuNegocioRoute
@@ -366,6 +375,7 @@ export interface FileRouteTypes {
     | '/mercados-mixtos'
     | '/negocios'
     | '/newsletter'
+    | '/nuestradata'
     | '/politica-de-privacidad'
     | '/productores'
     | '/registra-tu-negocio'
@@ -404,6 +414,7 @@ export interface FileRouteTypes {
     | '/mercados-mixtos'
     | '/negocios'
     | '/newsletter'
+    | '/nuestradata'
     | '/politica-de-privacidad'
     | '/productores'
     | '/registra-tu-negocio'
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/mercados-mixtos'
     | '/negocios'
     | '/newsletter'
+    | '/nuestradata'
     | '/politica-de-privacidad'
     | '/productores'
     | '/registra-tu-negocio'
@@ -483,6 +495,7 @@ export interface RootRouteChildren {
   MercadosMixtosRoute: typeof MercadosMixtosRoute
   NegociosRoute: typeof NegociosRoute
   NewsletterRoute: typeof NewsletterRoute
+  NuestradataRoute: typeof NuestradataRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   ProductoresRoute: typeof ProductoresRoute
   RegistraTuNegocioRoute: typeof RegistraTuNegocioRoute
@@ -607,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/newsletter'
       fullPath: '/newsletter'
       preLoaderRoute: typeof NewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nuestradata': {
+      id: '/nuestradata'
+      path: '/nuestradata'
+      fullPath: '/nuestradata'
+      preLoaderRoute: typeof NuestradataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politica-de-privacidad': {
@@ -806,6 +826,7 @@ const rootRouteChildren: RootRouteChildren = {
   MercadosMixtosRoute: MercadosMixtosRoute,
   NegociosRoute: NegociosRoute,
   NewsletterRoute: NewsletterRoute,
+  NuestradataRoute: NuestradataRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   ProductoresRoute: ProductoresRoute,
   RegistraTuNegocioRoute: RegistraTuNegocioRoute,

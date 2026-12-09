@@ -80,6 +80,17 @@
   --color-brand-action-hover: var(--brand-action-hover);
   --color-brand-action-foreground: var(--brand-action-foreground);
   --shadow-category-action: var(--category-action-shadow);
+
+  /* Nuestra data — paleta independiente */
+  --color-rm-navy: #1c1e37;
+  --color-rm-deep: #14152a;
+  --color-rm-green: #54b578;
+  --color-rm-green-dark: #3fae7a;
+  --color-rm-mint: #7fd3a6;
+  --color-rm-gold: #f2c46d;
+  --color-rm-cream: #f7f1e3;
+  --color-rm-muted: #c9cde3;
+  --color-rm-on-accent: #ffffff;
 }
 
 :root {

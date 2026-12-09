@@ -1,4 +1,5 @@
 # Architecture rules
+- Nuestra Data is a public static media kit at `/nuestradata`; keep every figure in `src/data/nuestradata.ts` and shared formatting in browser-safe helpers so later visualizations do not duplicate metrics or add database reads.
 - Full Mesas Aliadas exports read authenticated, count-verified batches and generate XLSX in a lazy browser module; keep field mapping separate so completeness and test filtering are testable without changing survey data.
 - The Mesas Aliadas admin page reads contact fields through the existing administrator-only SELECT policy and joins by response ID, including test rows; no public or server read changes are needed. Funnel contact counts require interested respondents with nonempty contact fields.
 
