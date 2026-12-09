@@ -16,13 +16,14 @@ import {
   YAxis,
 } from "recharts";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { historico, resumen } from "@/data/nuestradata";
-import { compacto, num, pct } from "@/lib/formato";
+import { historico, periodo, resumen } from "@/data/nuestradata";
+import { compacto, fechaLarga, mesLargo, num, pct } from "@/lib/formato";
 import {
   METRICAS,
   REDES,
   accionPorMes,
   indiceMejorMes,
+  mesesCompletos,
   repartoSeguidores,
   serieRedes,
   tasaPorMes,
@@ -42,6 +43,7 @@ const DURACION = 400;
 const TASAS = tasaPorMes();
 const ACCIONES = accionPorMes();
 const REPARTO = repartoSeguidores();
+const COMPLETOS = mesesCompletos();
 
 const mesDe = (nombre: string) => historico.find((mes) => mes.mes === nombre);
 const JUNIO = mesDe("Jun");
@@ -50,7 +52,7 @@ const MAYO = mesDe("May");
 const DICIEMBRE = mesDe("Dic");
 
 const CRECIMIENTO =
-  JUNIO && OCTUBRE && MAYO && DICIEMBRE
+  JUNIO && OCTUBRE && MAYO && DICIEMBRE && COMPLETOS
     ? [
         {
           cifra: `×${(OCTUBRE.ig.visualizaciones / JUNIO.ig.visualizaciones).toFixed(1)}`,
@@ -62,7 +64,7 @@ const CRECIMIENTO =
         },
         {
           cifra: compacto(resumen.promedioMensualVisualizaciones),
-          texto: "Visualizaciones promedio al mes (junio a noviembre).",
+          texto: `Visualizaciones promedio al mes (${mesLargo(COMPLETOS.desde)} a ${mesLargo(COMPLETOS.hasta)}).`,
         },
       ]
     : [];
@@ -102,9 +104,9 @@ function Pastillas<T extends string>({
             type="button"
             aria-pressed={seleccionada}
             onClick={() => onChange(opcion.id)}
-            className={`min-h-10 rounded-full border px-3 py-2 text-[13px] font-semibold sm:px-4 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-gold ${
+            className={`min-h-10 rounded-full border px-3 py-2 text-[13px] font-semibold sm:px-4 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-green ${
               seleccionada
-                ? "border-rm-green bg-rm-green text-rm-on-accent"
+                ? "border-rm-green bg-rm-green text-rm-navy"
                 : "border-rm-muted/25 text-rm-muted hover:border-rm-green hover:text-rm-cream"
             }`}
           >
@@ -144,7 +146,7 @@ function TablaDatos({
 }) {
   return (
     <Collapsible className="mt-4">
-      <CollapsibleTrigger className="text-sm font-semibold text-rm-mint underline underline-offset-4 hover:text-rm-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-gold">
+      <CollapsibleTrigger className="text-sm font-semibold text-rm-mint underline underline-offset-4 hover:text-rm-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-green">
         Ver tabla de datos
       </CollapsibleTrigger>
       <CollapsibleContent>
@@ -332,10 +334,10 @@ function GraficoTasa() {
                 }}
               />
               <ReferenceLine
-                y={0.1}
+                y={resumen.referenciaTasa}
                 stroke={MINT}
                 strokeDasharray="5 5"
-                label={{ value: "10%", position: "insideBottomRight", fill: MINT, fontSize: 12, fontWeight: 700 }}
+                label={{ value: pct(resumen.referenciaTasa, 0), position: "insideBottomRight", fill: MINT, fontSize: 12, fontWeight: 700 }}
               />
               <Line
                 type="monotone"
@@ -474,7 +476,7 @@ export function SeccionRedes() {
       <h2 className="mt-6 font-display text-[34px] leading-tight text-rm-cream md:text-[48px]">
         Crecemos <em className="text-rm-gold">mes a mes</em>
       </h2>
-      <p className="mt-4 text-lg text-rm-muted">Instagram y Facebook, del 25 de mayo al 7 de diciembre de 2026.</p>
+      <p className="mt-4 text-lg text-rm-muted">Instagram y Facebook, del {fechaLarga(periodo.desde, false)} al {fechaLarga(periodo.hasta)}.</p>
 
       <GraficoPrincipal />
 

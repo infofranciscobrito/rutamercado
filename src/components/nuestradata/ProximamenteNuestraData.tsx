@@ -20,7 +20,7 @@ export function ProximamenteNuestraData() {
         <article key={tarjeta.id} id={tarjeta.id} className="nd-section rounded-3xl bg-rm-cream p-7 text-rm-navy md:p-9">
           <span className="nd-pill nd-pill-green">Próximamente</span>
           <h2 className="mt-6 font-display text-3xl leading-tight md:text-4xl">
-            {tarjeta.antes} <em className="text-rm-green-dark">{tarjeta.destacada}</em>
+            {tarjeta.antes} <em className="text-rm-navy">{tarjeta.destacada}</em>
           </h2>
           <p className="mt-4 leading-relaxed text-rm-navy/75">{tarjeta.texto}</p>
         </article>

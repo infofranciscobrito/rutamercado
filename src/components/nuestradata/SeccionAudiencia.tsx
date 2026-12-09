@@ -15,9 +15,10 @@ import {
 } from "recharts";
 import mrMercadoSenalando from "@/assets/nuestradata/mrmercado-senalando.png.asset.json";
 import { audiencia } from "@/data/nuestradata";
-import { num, pct } from "@/lib/formato";
+import { listaConY, num, pct } from "@/lib/formato";
 import {
   edadPorRango,
+  intervaloDestacado,
   rankingCiudades,
   totalAreaMetro,
   totalRangosDestacados,
@@ -35,6 +36,7 @@ const MAXIMO_EDAD = Math.max(...EDADES.map((fila) => fila.total));
 const DESTACADOS = EDADES.filter((fila) => fila.destacado);
 const PRIMER_DESTACADO = DESTACADOS[0]?.rango;
 const ULTIMO_DESTACADO = DESTACADOS[DESTACADOS.length - 1]?.rango;
+const INTERVALO = intervaloDestacado();
 
 const GENERO = [
   { nombre: "Mujeres", valor: audiencia.genero.mujeres, color: VERDE_OSCURO },
@@ -43,10 +45,10 @@ const GENERO = [
 
 const DATOS_CLAVE = [
   { cifra: pct(audiencia.genero.mujeres, 0), texto: "son mujeres" },
-  { cifra: pct(totalRangosDestacados(), 0), texto: "tiene entre 35 y 54 años" },
+  { cifra: pct(totalRangosDestacados(), 0), texto: `tiene entre ${INTERVALO.desde} y ${INTERVALO.hasta} años` },
   {
     cifra: pct(totalAreaMetro(), 0),
-    texto: "vive en el área metro: San Juan, Bayamón, Carolina, Guaynabo y Trujillo Alto",
+    texto: `vive en el área metro: ${listaConY(audiencia.areaMetro)}`,
   },
 ];
 
@@ -196,7 +198,7 @@ function TarjetaEdad() {
       </div>
       <p className="mt-3 flex items-center gap-2 text-[13px] text-rm-navy/70">
         <span aria-hidden="true" className="h-3 w-5 shrink-0 rounded-sm bg-rm-gold/20 ring-1 ring-rm-navy/10" />
-        Rangos con más seguidores: 35 a 54 años.
+        Rangos con más seguidores: {INTERVALO.desde} a {INTERVALO.hasta} años.
       </p>
     </article>
   );
@@ -217,9 +219,9 @@ function TarjetaCiudades() {
               data-testid="ciudad-fila"
               onClick={() => setActiva(fila.posicion)}
               onBlur={() => setActiva((actual) => (actual === fila.posicion ? null : actual))}
-              className="group grid grid-cols-[1.25rem_minmax(0,1fr)_3.25rem] items-center gap-x-3 gap-y-1.5 rounded-xl lg:grid-cols-[1.25rem_6.75rem_minmax(0,1fr)_3.25rem] px-2 py-2.5 text-sm text-rm-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-navy"
+              className="group grid grid-cols-[1.25rem_minmax(0,1fr)_3.25rem] items-center gap-x-3 gap-y-1.5 rounded-xl lg:grid-cols-[1.25rem_6.75rem_minmax(0,1fr)_3.25rem] px-2 py-2.5 text-sm text-rm-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rm-green"
             >
-              <span className="text-right font-bold tabular-nums text-rm-navy/60">{fila.posicion}</span>
+              <span className="text-right font-bold tabular-nums text-rm-navy/75">{fila.posicion}</span>
               <span className="min-w-0 truncate font-semibold">{fila.ciudad}</span>
               <span aria-hidden="true" className="col-span-2 col-start-2 row-start-2 block h-2.5 overflow-hidden rounded-full bg-rm-navy/[0.08] lg:col-span-1 lg:col-start-3 lg:row-start-1">
                 <span
@@ -255,7 +257,7 @@ export function SeccionAudiencia() {
           <div className="min-w-0 max-w-2xl md:pt-6">
             <span className="nd-pill bg-rm-navy text-rm-gold">Nuestra audiencia</span>
             <h2 className="mt-6 font-display text-4xl leading-tight text-rm-navy md:text-5xl">
-              ¿Quién nos <em className="text-rm-green-dark">sigue</em>?
+              ¿Quién nos <em className="text-rm-navy">sigue</em>?
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-rm-navy/80">
               Perfil de los {num(audiencia.seguidores)} seguidores de @rutamercadopr en Instagram, al {audiencia.fecha}.
@@ -268,7 +270,9 @@ export function SeccionAudiencia() {
             />
             <img
               src={mrMercadoSenalando.url}
-              alt="MrMercado señala hacia abajo"
+              alt="MrMercado señalando hacia abajo"
+              width={908}
+              height={1071}
               loading="lazy"
               decoding="async"
               className="relative h-full w-full object-contain"
@@ -279,7 +283,7 @@ export function SeccionAudiencia() {
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {DATOS_CLAVE.map((dato) => (
             <article key={dato.texto} className={TARJETA} data-testid="audiencia-dato-clave">
-              <p className="font-display text-[56px] leading-none text-rm-green-dark">{dato.cifra}</p>
+              <p className="font-display text-[56px] leading-none text-rm-navy">{dato.cifra}</p>
               <p className="mt-3 text-base leading-snug text-rm-navy">{dato.texto}</p>
             </article>
           ))}
@@ -294,7 +298,7 @@ export function SeccionAudiencia() {
           <TarjetaCiudades />
         </div>
 
-        <p className="mt-8 text-[13px] text-rm-navy/60">
+        <p className="mt-8 text-[13px] text-rm-navy/75">
           Fuente: Meta Business Suite → Insights → Audiencia (Instagram).
         </p>
       </div>

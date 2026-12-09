@@ -16,6 +16,7 @@ export const resumen = {
   mejorMes: "Oct 2026",
   mejorMesVisualizaciones: 82700,
   tasaInteraccionIG: 0.1076,
+  referenciaTasa: 0.1,
   visitasPerfil: 8458,
   clicsEnlace: 1766,
   promedioMensualVisualizaciones: 50872,
@@ -122,6 +123,8 @@ export const audiencia = {
     { ciudad: "Vega Baja", pct: 0.015 },
   ],
   paises: { puertoRico: 0.973, estadosUnidos: 0.022 },
+  rangosDestacados: ["35-44", "45-54"],
+  areaMetro: ["San Juan", "Bayamón", "Carolina", "Guaynabo", "Trujillo Alto"],
 };
 
 export const notaMetodologia =

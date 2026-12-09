@@ -77,3 +77,11 @@ export function repartoSeguidores() {
     fb: resumen.seguidoresFB / total,
   };
 }
+
+/** Primer y último mes completo (sin marca de parcial) del histórico. */
+export function mesesCompletos(datos: Mes[] = historico): { desde: string; hasta: string } | null {
+  const completos = datos.filter((mes) => !mes.parcial);
+  const primero = completos[0];
+  const ultimo = completos[completos.length - 1];
+  return primero && ultimo ? { desde: primero.mes, hasta: ultimo.mes } : null;
+}

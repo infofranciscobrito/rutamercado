@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { Eye, Heart, UserPlus, Users, type LucideIcon } from "lucide-react";
 import mrMercadoPulgar from "@/assets/nuestradata/mrmercado-pulgar.png.asset.json";
 import { periodo, resumen } from "@/data/nuestradata";
-import { compacto, num } from "@/lib/formato";
+import { compacto, fechaLarga, num } from "@/lib/formato";
 import { CifraAnimada } from "./CifraAnimada";
 import { irASeccion } from "./navegacion";
 
@@ -36,7 +36,7 @@ export function HeroNuestraData() {
               Los números detrás de la <em className="text-rm-gold">Ruta</em>
             </h1>
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-rm-muted">
-              RutaMercado conecta a miles de personas en Puerto Rico con los mercados locales de la isla. Estos son nuestros resultados en Instagram y Facebook desde el 25 de mayo de 2026.
+              RutaMercado conecta a miles de personas en Puerto Rico con los mercados locales de la isla. Estos son nuestros resultados en Instagram y Facebook desde el {fechaLarga(periodo.desde)}.
             </p>
             <p className="mt-5 text-sm font-medium text-rm-mint">
               Datos de {periodo.fuente} · actualizado al {periodo.actualizado}
@@ -45,14 +45,14 @@ export function HeroNuestraData() {
               <a
                 href="#redes"
                 onClick={(event) => navegar(event, "redes")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-rm-green px-7 py-3 text-sm font-bold text-rm-on-accent transition-colors hover:bg-rm-green-dark focus-visible:outline-rm-green"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-rm-green px-7 py-3 text-sm font-bold text-rm-navy transition-colors hover:bg-rm-green-dark focus-visible:outline-rm-green"
               >
                 Ver los números
               </a>
               <a
                 href="#anunciate"
                 onClick={(event) => navegar(event, "anunciate")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-rm-gold px-7 py-3 text-sm font-bold text-rm-gold transition-colors hover:bg-rm-gold/10 focus-visible:outline-rm-gold"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-rm-gold px-7 py-3 text-sm font-bold text-rm-gold transition-colors hover:bg-rm-gold/10 focus-visible:outline-rm-green"
               >
                 Quiero anunciarme
               </a>
@@ -62,7 +62,9 @@ export function HeroNuestraData() {
             <div aria-hidden="true" className="nd-glow absolute left-1/2 top-1/2 aspect-square w-[125%] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full" />
             <img
               src={mrMercadoPulgar.url}
-              alt="MrMercado sonríe con el pulgar arriba"
+              alt="MrMercado, la mascota de RutaMercado, con el pulgar arriba"
+              width={657}
+              height={798}
               className="relative h-full w-full object-contain"
             />
           </div>

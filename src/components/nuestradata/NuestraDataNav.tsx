@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { irASeccion } from "./navegacion";
+import { irASeccion, lineaDeLectura, seccionActiva } from "./navegacion";
 
 const SECCIONES = [
   { id: "inicio", label: "Resumen" },
@@ -10,43 +10,57 @@ const SECCIONES = [
   { id: "correo", label: "Correo" },
 ] as const;
 
+type IdSeccion = (typeof SECCIONES)[number]["id"];
+
+/** Alto del encabezado más la barra fija, con un pequeño margen. */
+const LINEA_BASE = 150;
+
 export function NuestraDataNav() {
-  const [activa, setActiva] = useState<(typeof SECCIONES)[number]["id"]>("inicio");
-  const seleccionManual = useRef<(typeof SECCIONES)[number]["id"] | null>(null);
+  const [activa, setActiva] = useState<IdSeccion>("inicio");
+  const seleccionManual = useRef<IdSeccion | null>(null);
   const temporizador = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const elementos = SECCIONES.map(({ id }) => document.getElementById(id)).filter(
       (elemento): elemento is HTMLElement => elemento !== null,
     );
-    const ratios = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
-        }
-        if (seleccionManual.current) {
-          setActiva(seleccionManual.current);
-          return;
-        }
-        const visible = elementos
-          .filter((elemento) => (ratios.get(elemento.id) ?? 0) > 0)
-          .sort((a, b) => (ratios.get(b.id) ?? 0) - (ratios.get(a.id) ?? 0))[0];
-        if (visible) {
-          setActiva(visible.id as (typeof SECCIONES)[number]["id"]);
-        }
-      },
-      { rootMargin: "-140px 0px -45% 0px", threshold: [0, 0.1, 0.25, 0.5] },
-    );
+    let frame = 0;
 
-    for (const elemento of elementos) observer.observe(elemento);
+    const calcular = () => {
+      frame = 0;
+      const restante = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      const id = seccionActiva(
+        elementos.map((elemento) => ({ id: elemento.id, top: elemento.getBoundingClientRect().top })),
+        lineaDeLectura(LINEA_BASE, window.innerHeight, restante),
+        restante <= 2,
+      );
+      if (id) setActiva(id as IdSeccion);
+    };
+
+    const alDesplazar = () => {
+      if (seleccionManual.current) {
+        // Mientras dura el desplazamiento de un clic se conserva la sección elegida.
+        window.clearTimeout(temporizador.current);
+        temporizador.current = window.setTimeout(() => {
+          seleccionManual.current = null;
+        }, 200);
+        return;
+      }
+      if (!frame) frame = requestAnimationFrame(calcular);
+    };
+
+    calcular();
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    window.addEventListener("resize", alDesplazar);
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", alDesplazar);
+      window.removeEventListener("resize", alDesplazar);
+      cancelAnimationFrame(frame);
       window.clearTimeout(temporizador.current);
     };
   }, []);
 
-  const navegar = (event: MouseEvent<HTMLAnchorElement>, id: (typeof SECCIONES)[number]["id"]) => {
+  const navegar = (event: MouseEvent<HTMLAnchorElement>, id: IdSeccion) => {
     event.preventDefault();
     seleccionManual.current = id;
     setActiva(id);
@@ -74,7 +88,7 @@ export function NuestraDataNav() {
               data-section-link={seccion.id}
               className={`nd-pill border transition-colors ${
                 seleccionada
-                  ? "border-rm-green bg-rm-green text-rm-on-accent"
+                  ? "border-rm-green bg-rm-green text-rm-navy"
                   : "border-rm-muted/15 bg-transparent text-rm-muted hover:border-rm-green/50 hover:text-rm-cream"
               }`}
             >
