@@ -3,11 +3,11 @@
 ## Qué se va a hacer
 Una página pública nueva en `/nuestradata` para anunciantes, con el encabezado y el pie de página del sitio tal como están. En esta parte solo: la página, sus colores, el archivo de datos, la portada con las 4 cifras y las secciones vacías. Las gráficas quedan para las próximas partes.
 
-## Pendiente antes de construir
-Las dos imágenes de MrMercado (pulgar arriba y señalando hacia abajo) no llegaron con el mensaje; solo llegó el archivo de instrucciones. Entre los archivos subidos antes hay otras poses (saludo, feliz, celebrando, pensando, etc.), pero ninguna de esas dos. No se usará otra pose ni se creará una imagen sustituta: la página se construye cuando lleguen las dos imágenes.
+## Imágenes confirmadas
+Ya están las dos imágenes correctas de MrMercado. Llegaron como JPG con fondo blanco y autorizaste convertir ese fondo en transparencia. No se recortarán las figuras, no se aplicarán filtros y no se usará ninguna pose sustituta.
 
 ## Pasos
-1. Guardar las dos imágenes sin recortes ni filtros en `public/nuestradata/mrmercado-pulgar.png` y `public/nuestradata/mrmercado-senalando.png`.
+1. Quitar únicamente el fondo blanco de las dos imágenes y guardarlas como PNG transparentes en `public/nuestradata/mrmercado-pulgar.png` y `public/nuestradata/mrmercado-senalando.png`. La primera se usa en la portada; la segunda queda lista para las secciones siguientes.
 2. Añadir los ocho colores con prefijo `rm-` (navy, deep, green, green-dark, mint, gold, cream, muted) sin cambiar ni borrar ninguno existente.
 3. Crear el archivo de datos con los números exactos del documento, y las tres funciones de formato (`num`, `compacto`, `pct`).
 4. Crear la página con:
