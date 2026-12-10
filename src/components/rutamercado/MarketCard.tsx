@@ -11,9 +11,11 @@ interface Props {
   onClick?: () => void;
   fixedWidth?: boolean;
   featured?: boolean;
+  homeFeatured?: boolean;
 }
 
-export function MarketCard({ market, onClick, fixedWidth, featured }: Props) {
+export function MarketCard({ market, onClick, fixedWidth, featured, homeFeatured }: Props) {
+  const adjustedFeatured = Boolean(featured && homeFeatured);
   const nextDate = market.nextDate ?? market.recurrence_start_date;
   // Date-relative badges are computed client-side only to avoid SSR/client
   // hydration mismatches when the server and the visitor cross midnight.
@@ -42,7 +44,7 @@ export function MarketCard({ market, onClick, fixedWidth, featured }: Props) {
         <MarketImage
           src={market.image_url}
           alt={market.name}
-          objectPosition={`${market.focal_x ?? 50}% ${market.focal_y ?? 50}%`}
+          objectPosition={adjustedFeatured ? "50% 50%" : `${market.focal_x ?? 50}% ${market.focal_y ?? 50}%`}
         />
         {today && (
           <span className="absolute left-3 top-3 rounded-md bg-[#22C55E] px-2 py-1 text-[11px] font-bold text-white shadow-[0_2px_8px_rgba(0,0,0,0.15)] rm-animate-pulse-soft">
@@ -68,7 +70,7 @@ export function MarketCard({ market, onClick, fixedWidth, featured }: Props) {
           <FavoriteButton marketId={market.id} />
         </div>
       </div>
-      <div className={`flex flex-1 flex-col gap-2 ${featured ? "px-6 pb-6 pt-5" : "px-5 pb-5 pt-4"}`}>
+      <div className={`flex flex-1 flex-col gap-2 ${featured ? (adjustedFeatured ? "px-6 pb-6 pt-3" : "px-6 pb-6 pt-5") : "px-5 pb-5 pt-4"}`}>
         <h3 className={`font-display rm-text-card-title line-clamp-2 ${featured ? "text-white text-[1.35rem]" : "text-[#18253f]"}`}>
           {market.name}
         </h3>
@@ -98,9 +100,9 @@ export function MarketCard({ market, onClick, fixedWidth, featured }: Props) {
               {market.municipality}, {market.region}
             </span>
           </div>
-          <span className="rounded-md bg-[#54b678] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#18253f] shadow-[0_2px_8px_rgba(0,0,0,0.15)]">
+          {!adjustedFeatured && <span className="rounded-md bg-[#54b678] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#18253f] shadow-[0_2px_8px_rgba(0,0,0,0.15)]">
             Ver más información del mercado
-          </span>
+          </span>}
         </div>
         {label && (
           <span

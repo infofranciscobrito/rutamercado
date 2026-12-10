@@ -196,6 +196,7 @@ export function HomeView({
         }
       >
         <MarketsContent
+          homeFeatured={trackAs === "/"}
           filters={filters}
           query={search.q}
           onQueryChange={(q) => updateFilters({ q })}
@@ -219,6 +220,7 @@ export function HomeView({
 }
 
 function MarketsContent({
+  homeFeatured,
   filters,
   query,
   onQueryChange,
@@ -232,6 +234,7 @@ function MarketsContent({
   viewMode,
   onViewChange,
 }: {
+  homeFeatured: boolean;
   filters: MarketFilters;
   query: string;
   onQueryChange: (q: string) => void;
@@ -357,6 +360,7 @@ function MarketsContent({
               const cfg = PAGE_BY_CATEGORY.get(g.category);
               return (
                 <CategoryRow
+                  homeFeatured={homeFeatured}
                   key={g.category}
                   category={g.category}
                   markets={g.markets}

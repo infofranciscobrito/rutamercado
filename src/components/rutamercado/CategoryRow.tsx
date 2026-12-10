@@ -13,6 +13,7 @@ interface Props {
   onSelect: (id: string) => void;
   ctaHref?: string;
   ctaLabel?: string;
+  homeFeatured?: boolean;
 }
 
 export function CategoryRow({
@@ -22,6 +23,7 @@ export function CategoryRow({
   onSelect,
   ctaHref,
   ctaLabel,
+  homeFeatured,
 }: Props) {
   const visible = useMemo(() => selectCategoryPreview(markets), [markets]);
   const description = PAGE_BY_CATEGORY.get(category)?.subtitle;
@@ -61,6 +63,7 @@ export function CategoryRow({
                 market={m}
                 onClick={m.slug ? undefined : () => onSelect(m.id)}
                 featured={Boolean(m.destacado)}
+                homeFeatured={homeFeatured}
               />
             </div>
           ))}
