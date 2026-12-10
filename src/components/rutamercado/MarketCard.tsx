@@ -56,7 +56,7 @@ export function MarketCard({ market, onClick, fixedWidth, featured, homeFeatured
             MAÑANA
           </span>
         )}
-        {featured && (
+        {featured && !adjustedFeatured && (
           <span
             className={`absolute left-3 inline-flex items-center gap-1 rounded-full bg-[#54b678] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#18253f] shadow-sm ${
               today || tomorrow ? "top-12" : "top-3"
@@ -71,6 +71,12 @@ export function MarketCard({ market, onClick, fixedWidth, featured, homeFeatured
         </div>
       </div>
       <div className={`flex flex-1 flex-col gap-2 ${featured ? (adjustedFeatured ? "px-6 pb-6 pt-3" : "px-6 pb-6 pt-5") : "px-5 pb-5 pt-4"}`}>
+        {adjustedFeatured && (
+          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-gold px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-navy shadow-sm">
+            <Star className="h-3.5 w-3.5 fill-current" />
+            Destacado
+          </span>
+        )}
         <h3 className={`font-display rm-text-card-title line-clamp-2 ${featured ? "text-white text-[1.35rem]" : "text-[#18253f]"}`}>
           {market.name}
         </h3>
