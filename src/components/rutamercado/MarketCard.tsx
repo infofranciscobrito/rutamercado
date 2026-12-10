@@ -40,10 +40,11 @@ export function MarketCard({ market, onClick, fixedWidth, featured, homeFeatured
       {featured && (
         <div className="absolute left-0 right-0 top-0 z-20 h-1.5 bg-gradient-to-r from-[#54b678] via-[#3f9560] to-[#2f7a4c]" />
       )}
-      <div className="relative w-full overflow-hidden bg-[#FFF8EC] aspect-video">
+      <div className={`relative w-full shrink-0 overflow-hidden bg-cream ${adjustedFeatured ? "aspect-[4/5]" : "aspect-video"}`}>
         <MarketImage
           src={market.image_url}
           alt={market.name}
+          fit={adjustedFeatured ? "poster" : "cover"}
           objectPosition={adjustedFeatured ? "50% 50%" : `${market.focal_x ?? 50}% ${market.focal_y ?? 50}%`}
         />
         {today && (

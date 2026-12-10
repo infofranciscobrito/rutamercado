@@ -7,7 +7,7 @@ interface Props {
   src?: string | null;
   alt: string;
   className?: string;
-  fit?: "cover" | "contain";
+  fit?: "cover" | "contain" | "poster";
   onOrientation?: (o: Orientation) => void;
   objectPosition?: string;
 }
@@ -89,7 +89,7 @@ export function MarketImage({ src, alt, className, fit = "cover", onOrientation,
           transition: "filter 500ms ease-out, opacity 500ms ease-out",
           objectPosition: objectPosition ?? "50% 50%",
         }}
-        className={`h-full w-full object-cover ${className ?? ""}`}
+        className={`h-full w-full ${fit === "poster" ? "object-contain" : "object-cover"} ${className ?? ""}`}
       />
     );
   }
