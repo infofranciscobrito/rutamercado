@@ -1,4 +1,5 @@
 # Architecture rules
+- Traffic exports use the existing authenticated RLS client, count-verified batches and a cutoff for event reads; generate XLSX lazily in the browser and offer a separate ready-to-download click to preserve mobile user activation. Include all recorded traffic regardless of dashboard filters, keeping raw fields and origin classification without claiming destination-domain attribution the records do not store.
 - Featured-card presentation adjustments on the homepage use an explicit opt-in passed through HomeView and CategoryRow to MarketCard, so shared cards and saved image focal points stay unchanged elsewhere.
 - Nuestra Data is a public static media kit at `/nuestradata`; keep every social/audience figure in `src/data/nuestradata.ts` and shared formatting in browser-safe helpers so later visualizations do not duplicate metrics or add database reads.
 - Full Mesas Aliadas exports read authenticated, count-verified batches and generate XLSX in a lazy browser module; keep field mapping separate so completeness and test filtering are testable without changing survey data.

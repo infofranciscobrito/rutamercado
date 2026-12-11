@@ -27,6 +27,7 @@ import {
 import { listMesasAliadasInteres } from "@/lib/mesas-aliadas-interes.functions";
 import { filtrar as filtrarMesas, resumen as resumenMesas } from "@/lib/mesas-aliadas-interes-stats";
 import { MetricCard } from "@/components/admin/MetricCard";
+import { TrafficExportButton } from "@/components/admin/TrafficExportButton";
 import { formatDateEs } from "@/lib/format";
 import {
   Table,
@@ -133,9 +134,12 @@ function DashboardPage() {
 
   return (
     <div className="space-y-6 max-w-7xl">
-      <header>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
         <h1 className="font-display text-3xl text-[#18253f]">Dashboard</h1>
         <p className="text-sm text-muted-foreground">Resumen general de RutaMercado</p>
+        </div>
+        <TrafficExportButton />
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

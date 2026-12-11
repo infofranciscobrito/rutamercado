@@ -52,6 +52,7 @@ import {
   getFeaturedPerformance,
 } from "@/lib/admin-analytics.functions";
 import { downloadCSV } from "@/lib/csv";
+import { TrafficExportButton } from "@/components/admin/TrafficExportButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -70,6 +71,15 @@ const UNCLASSIFIED_NOTE =
   "Los datos anteriores al 9 de agosto de 2026 no están clasificados por este filtro.";
 
 export const Route = createFileRoute("/_admin/admin/analytics")({
+  head: () => ({ meta: [
+    { title: "Analíticas de tráfico | Admin RutaMercado" },
+    { name: "description", content: "Tráfico, visitas e interacciones de RutaMercado con exportación del histórico completo." },
+    { property: "og:title", content: "Analíticas de tráfico | RutaMercado" },
+    { property: "og:description", content: "Panel administrativo de visitas e interacciones de RutaMercado." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   validateSearch: (search: Record<string, unknown>): AnalyticsSearch => ({
     market: typeof search.market === "string" ? search.market : undefined,
   }),
@@ -767,7 +777,8 @@ function AnalyticsPage() {
               </FilterField>
             </>
           )}
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex flex-wrap items-center gap-3">
+            <TrafficExportButton />
             <label
               className="flex cursor-pointer items-center gap-2 text-[12.5px]"
               style={{ color: "var(--text-secondary)" }}
