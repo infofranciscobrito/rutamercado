@@ -5,7 +5,7 @@ import { NuestraDataNav } from "./NuestraDataNav";
 import { SeccionAudiencia } from "./SeccionAudiencia";
 import { SeccionCorreo } from "./SeccionCorreo";
 import { SeccionRedes } from "./SeccionRedes";
-import { ProximamenteNuestraData } from "./ProximamenteNuestraData";
+import { SeccionWeb } from "./SeccionWeb";
 import { SeccionesNuestraData } from "./SeccionesNuestraData";
 import "./nuestradata.css";
 
@@ -19,7 +19,7 @@ export function NuestraDataPage() {
         <SeccionRedes />
         <SeccionAudiencia />
         <SeccionesNuestraData />
-        <ProximamenteNuestraData />
+        <SeccionWeb />
         <SeccionCorreo />
       </main>
       <Footer />

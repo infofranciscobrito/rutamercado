@@ -1,4 +1,5 @@
 # Correcciones de encuesta v2
+- [x] Añadir a `/nuestradata` el reporte estático del tráfico web del 16 nov al 15 dic 2026: 1,906 visitas, 2,968 páginas vistas, actividad diaria, canales, dispositivos y páginas principales; 42 pruebas aprobadas y revisión en 375, 768 y 1280 px sin desbordamiento. Pendiente publicar.
 - [x] Habilitar exportación Excel de todo el tráfico registrado desde el dashboard y Analíticas; 11 pruebas aprobadas y descarga autenticada verificada con 6,556 visitas, 4,806 clics, 37 intenciones y 150 mercados, sin modificar registros; botón verificado en escritorio y 375 px. Pendiente publicar.
 - [x] Crear la primera etapa de `/nuestradata`: imágenes autorizadas, datos estáticos, formatos, portada, navegación interna y secciones base; tres pruebas y acceso directo verificados en 375, 768 y 1280 px, sin gráficas ni cambios en otras páginas.
 - [x] Añadir descarga Excel completa de Mesas Aliadas; 19 pruebas aprobadas y archivos verificados con 47 respuestas reales y 57 incluyendo pruebas, 21 campos coincidentes, escritorio y 375 px sin errores ni cambios en los datos. Pendiente publicar para el sitio en vivo.

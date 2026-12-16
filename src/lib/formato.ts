@@ -4,6 +4,13 @@ export function num(n: number): string {
   }).format(n);
 }
 
+export function decimal(n: number, dec = 2): string {
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec,
+  }).format(n);
+}
+
 export function compacto(n: number): string {
   const absolute = Math.abs(n);
   const divisor = absolute >= 1_000_000 ? 1_000_000 : absolute >= 1_000 ? 1_000 : 1;

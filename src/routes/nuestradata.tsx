@@ -5,7 +5,7 @@ const URL = "https://www.rutamercadopr.com/nuestradata";
 const IMAGE = "https://rutamercadopr.com/og-image.png";
 const TITLE = "Nuestra data | RutaMercado";
 const DESCRIPTION =
-  "Alcance, audiencia y crecimiento de RutaMercado en redes sociales. Información para anunciantes y aliados.";
+  "Tráfico web, alcance, audiencia y crecimiento de RutaMercado. Información para anunciantes y aliados.";
 
 export const Route = createFileRoute("/nuestradata")({
   head: () => ({
