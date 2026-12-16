@@ -14,6 +14,14 @@ export function periodoWeb(): string {
   return `${fechaWeb(traficoWeb.periodo.desde)} – ${fechaWeb(traficoWeb.periodo.hasta, true)}`;
 }
 
+export function periodoDiarioWeb(): string {
+  return `${fechaWeb(traficoWeb.periodoDiario.desde)} – ${fechaWeb(traficoWeb.periodoDiario.hasta, true)}`;
+}
+
+export function diasPeriodoWeb(): number {
+  return (Date.parse(traficoWeb.periodo.hasta) - Date.parse(traficoWeb.periodo.desde)) / 86400000 + 1;
+}
+
 export function mejorDiaWeb() {
   return traficoWeb.diario.reduce((mejor, dia) => (dia.visitas > mejor.visitas ? dia : mejor));
 }
@@ -29,6 +37,7 @@ export function resumenWeb() {
     participacionPaisPrincipal: paisPrincipal.visitas / traficoWeb.visitas,
     dispositivosIdentificados,
     dispositivosSinClasificar: traficoWeb.visitas - dispositivosIdentificados,
+    diferenciaCanales: Math.abs(traficoWeb.canales.reduce((total, fila) => total + fila.visitas, 0) - traficoWeb.visitas),
   };
 }
 

@@ -17,10 +17,12 @@ import { compacto, decimal, num, pct } from "@/lib/formato";
 import {
   canalesWeb,
   dispositivosWeb,
+  diasPeriodoWeb,
   fechaWeb,
   mejorDiaWeb,
   paginasWeb,
   periodoWeb,
+  periodoDiarioWeb,
   resumenWeb,
   textoParticipacion,
 } from "./web-calculos";
@@ -51,6 +53,7 @@ const COLORES_CANALES: Record<string, string> = {
   social: "bg-rm-gold",
   referencia: "bg-rm-green-dark",
   ia: "bg-rm-mint",
+  anuncios: "bg-rm-deep",
 };
 const COLORES_DISPOSITIVOS: Record<string, string> = {
   mobile: "bg-rm-green",
@@ -72,7 +75,7 @@ function Grafico({ children }: { children: ReactNode }) {
   return (
     <div
       role="img"
-      aria-label={`Gráfico diario de visitas y páginas vistas del ${periodoWeb()}. El día con más visitas fue ${fechaWeb(MEJOR_DIA.fecha)}, con ${num(MEJOR_DIA.visitas)}.`}
+      aria-label={`Gráfico diario de visitas y páginas vistas del ${periodoDiarioWeb()}. El día con más visitas de este detalle fue ${fechaWeb(MEJOR_DIA.fecha)}, con ${num(MEJOR_DIA.visitas)}.`}
       className="h-[320px] w-full"
     >
       {hidratado ? children : null}
@@ -82,7 +85,7 @@ function Grafico({ children }: { children: ReactNode }) {
 
 function Indicadores() {
   const indicadores = [
-    { etiqueta: "Visitas", icono: Activity, valor: num(traficoWeb.visitas), detalle: `${traficoWeb.diario.length} días medidos` },
+    { etiqueta: "Visitas", icono: Activity, valor: num(traficoWeb.visitas), detalle: `${diasPeriodoWeb()} días de historial` },
     { etiqueta: "Páginas vistas", icono: Eye, valor: num(traficoWeb.paginasVistas), detalle: "En todo el sitio" },
     { etiqueta: "Páginas por visita", icono: FileText, valor: decimal(RESUMEN.paginasPorVisita), detalle: "Promedio del periodo" },
     {
@@ -116,7 +119,7 @@ function ActividadDiaria() {
         <div>
           <h3 className="font-display text-2xl text-rm-navy">Actividad diaria</h3>
           <p className="mt-2 text-sm leading-relaxed text-rm-navy/70">
-            El mejor día fue {fechaWeb(MEJOR_DIA.fecha)}: {num(MEJOR_DIA.visitas)} visitas.
+            Detalle reciente: {periodoDiarioWeb()}. El mejor día de este detalle fue {fechaWeb(MEJOR_DIA.fecha)}: {num(MEJOR_DIA.visitas)} visitas.
           </p>
         </div>
         <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-rm-navy" aria-label="Leyenda">
@@ -224,7 +227,7 @@ function Canales() {
   return (
     <article className={TARJETA} data-testid="web-canales">
       <h3 className="font-display text-2xl text-rm-navy">Cómo llegan al sitio</h3>
-      <p className="mt-2 text-sm leading-relaxed text-rm-navy/70">Visitas según su canal de llegada.</p>
+      <p className="mt-2 text-sm leading-relaxed text-rm-navy/70">Visitas según su canal de llegada · {periodoWeb()}.</p>
       <ol className="mt-6 space-y-5">
         {CANALES.map((fila) => (
           <li key={fila.id}>
@@ -243,6 +246,9 @@ function Canales() {
           </li>
         ))}
       </ol>
+      <p className="mt-5 text-xs leading-relaxed text-rm-navy/75">
+        El desglose histórico de la fuente difiere en {num(RESUMEN.diferenciaCanales)} visitas del total; no debe sumarse como un reparto exacto.
+      </p>
     </article>
   );
 }
@@ -314,13 +320,26 @@ export function SeccionWeb() {
             Tráfico de <em className="text-rm-navy">rutamercadopr.com</em>
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-rm-navy/80">
-            Actividad real del sitio durante {traficoWeb.diario.length} días: cómo llegan las visitas y qué páginas recorren.
+            Historial registrado desde {fechaWeb(traficoWeb.periodo.desde, true)}: cómo llegan las visitas y qué páginas visitan.
           </p>
           <p className="mt-3 text-sm font-semibold text-rm-navy/70">
             {periodoWeb()} · Hora de Puerto Rico
           </p>
         </header>
         <Indicadores />
+        <aside className={`${TARJETA} mt-5`} aria-label="Períodos de medición">
+          <p className="text-sm leading-relaxed text-rm-navy/80">
+            La medición cambió el {fechaWeb(traficoWeb.cambioMedicion, true)}. El acumulado incluye ambas etapas; no se deben interpretar diferencias entre ellas como crecimiento o caída del tráfico.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {traficoWeb.etapas.map((etapa) => (
+              <div key={etapa.desde}>
+                <p className="text-sm font-semibold">{fechaWeb(etapa.desde)} – {fechaWeb(etapa.hasta, true)}</p>
+                <p className="mt-1 text-sm">{num(etapa.visitas)} visitas · {num(etapa.paginas)} páginas vistas</p>
+              </div>
+            ))}
+          </div>
+        </aside>
         <ActividadDiaria />
         <div className="mt-5 grid gap-5 lg:grid-cols-2">
           <Canales />
@@ -328,7 +347,7 @@ export function SeccionWeb() {
         </div>
         <PaginasMasVisitadas />
         <p className="mt-8 text-[13px] leading-relaxed text-rm-navy/75">
-          Fuente: {traficoWeb.fuente}. Datos actualizados al {traficoWeb.actualizado}. Una visita es una sesión de navegador, no una persona única. «Directo / sin referente» significa que no se registró una fuente de referencia. El dispositivo no quedó clasificado en {num(RESUMEN.dispositivosSinClasificar)} visitas adicionales.
+          Fuente: {traficoWeb.fuente}. Datos actualizados al {traficoWeb.actualizado}. El historial comienza en el primer día con registros disponibles; no confirma la fecha de lanzamiento. El acumulado incluye el tráfico registrado en todo el sitio, también en páginas administrativas. Una visita es una sesión de navegador, no una persona única. «Directo / sin referente» significa que no se registró una fuente de referencia. El dispositivo no quedó clasificado en {num(RESUMEN.dispositivosSinClasificar)} visitas adicionales. La gráfica y su tabla muestran únicamente el detalle reciente indicado, no todo el historial. Este reporte es un corte fechado, no una consulta en vivo.
         </p>
       </div>
     </section>
